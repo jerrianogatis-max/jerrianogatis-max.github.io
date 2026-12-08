@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | Jerrian Ogatis</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #d6609f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky; top: 0;
+      background: rgba(13, 17, 23, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 6%;
+      z-index: 10;
+    }
+    nav .logo { font-weight: 700; color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 22px; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    section { padding: 70px 6%; max-width: 1000px; margin: 0 auto; }
+    h2 { font-size: 1.6rem; margin-bottom: 24px; }
+    h2 span { color: var(--accent); }
+
+    .hero { padding-top: 110px; padding-bottom: 80px; }
+    .hero p.hi { color: var(--accent); font-weight: 600; }
+    .hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); margin: 6px 0; }
+    .hero p.role { color: var(--muted); font-size: 1.15rem; max-width: 560px; }
+    .btns { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 10px 20px; border-radius: 8px; font-weight: 600;
+      border: 1px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { opacity: 0.9; text-decoration: none; }
+    .btn.ghost { color: var(--accent); }
+    .btn.ghost:hover { background: rgba(214, 96, 159, 0.1); text-decoration: none; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skills span {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.9rem;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h3 { margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tags span { font-size: 0.78rem; color: var(--accent); border: 1px solid var(--border); padding: 2px 10px; border-radius: 999px; }
+
+    .contact ul { list-style: none; }
+    .contact li { margin-bottom: 10px; }
+
+    footer { text-align: center; color: var(--muted); padding: 30px; border-top: 1px solid var(--border); font-size: 0.9rem; }
+
+    @media (max-width: 600px) { nav ul { gap: 14px; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#home">Jerrian Ogatis</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <p class="hi">Hi, I'm</p>
+    <h1>Jerrian Ogatis</h1>
+    <p class="role">IT Student &amp; aspiring developer. I enjoy building practical tools with code.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">View Projects</a>
+      <a class="btn ghost" href="https://github.com/jerrianogatis-max" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2><span>#</span> About Me</h2>
+    <p>
+      I'm an irregular Information Technology student taking 2nd and 3rd year subjects at CPSU Moises Padilla.
+      I'm learning web development and programming, and I like turning ideas into working projects,
+      like my Student Record Analysis Tool built with JavaScript and Node.js.
+      I'm always looking for new things to learn and build.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2><span>#</span> Skills</h2>
+    <div class="skills">
+      <span>JavaScript</span>
+      <span>Node.js</span>
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>Git &amp; GitHub</span>
+      <!-- Add or remove skills here -->
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2><span>#</span> Projects</h2>
+    <div class="grid">
+
+      <div class="card">
+        <h3>Student Record Analysis Tool</h3>
+        <p>A Node.js command-line tool that reads student records from JSON and reports enrollment counts, top students, course averages, and name search, then exports a summary to report.json. Pure JavaScript, no external libraries.</p>
+        <div class="tags"><span>JavaScript</span><span>Node.js</span><span>JSON</span></div>
+        <a href="https://github.com/jerrianogatis-max/student-record-analysis-tool" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+
+      <div class="card">
+        <h3>GlowCart</h3>
+        <p>A makeup online store website with live product search, a shopping cart with quantity controls, a checkout form (Cash on Delivery, GCash, Credit Card), and a popup receipt.</p>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <a href="glowcart/">Live Demo &rarr;</a> &nbsp;|&nbsp; <a href="https://github.com/jerrianogatis-max/glowcart" target="_blank" rel="noopener">GitHub &rarr;</a>
+      </div>
+
+      <!-- Copy a card block above for each new project -->
+
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2><span>#</span> Contact</h2>
+    <ul>
+      <li>Email: <a href="mailto:pearljerrian@gmail.com">pearljerrian@gmail.com</a></li>
+      <li>GitHub: <a href="https://github.com/jerrianogatis-max" target="_blank" rel="noopener">github.com/jerrianogatis-max</a></li>
+    </ul>
+  </section>
+
+  <footer>&copy; 2026 Jerrian Ogatis. Built with HTML &amp; CSS.</footer>
+
+</body>
+</html>
